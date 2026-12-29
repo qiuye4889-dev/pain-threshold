@@ -21,10 +21,10 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
 #bodyImage{width:100%;height:100%;display:block;object-fit:contain;user-select:none;pointer-events:none}
 #hotspots{position:absolute;inset:0;z-index:5;pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-50%);width:clamp(24px,3.3vh,42px);height:clamp(24px,3.3vh,42px);border-radius:50%;pointer-events:auto;touch-action:manipulation;padding:0;isolation:isolate}
-.pin::before{content:"";position:absolute;inset:12%;background:radial-gradient(circle,rgba(255,185,133,.38),rgba(241,111,53,.13) 40%,transparent 74%);animation:signal 3.8s ease-in-out infinite;animation-delay:var(--delay);border-radius:50%;transition:transform .3s}
+.pin::before{content:"";position:absolute;inset:-18%;background:radial-gradient(circle,rgba(255,239,208,.78) 0%,rgba(255,188,130,.47) 17%,rgba(241,111,53,.25) 38%,transparent 72%);animation:signal 3.4s ease-in-out infinite;animation-delay:var(--delay);border-radius:50%;transition:transform .3s;pointer-events:none}
 .pin:hover::before,.pin:focus-visible::before{transform:scale(2.1);background:radial-gradient(circle,#ffd1a7a0,transparent 75%)}
-.pin.visited::before{animation:none;opacity:.5}
-@keyframes signal{0%,100%{opacity:.28;scale:.85}50%{opacity:.9;scale:1.65}}
+.pin.visited::before{animation:none;opacity:.24;scale:.85}
+@keyframes signal{0%,100%{opacity:.25;scale:.72}50%{opacity:.83;scale:1.35}}
 #connectors{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
 #connectors path{fill:none;stroke:#b9b9b9;stroke-width:.8;opacity:.75;vector-effect:non-scaling-stroke}
 .panel{position:absolute;z-index:3;width:29%;display:flex;flex-direction:column;justify-content:flex-start;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity 1.1s,transform 1.1s,visibility 1.1s;pointer-events:none}
@@ -51,21 +51,24 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
 #hint span{display:inline-block;vertical-align:-.15em;margin-right:8px;width:13px;height:11px;border:1px solid #aaa;border-radius:7px 7px 0 0;position:relative}
 #hint span:before,#hint span:after{content:"";position:absolute;width:3px;height:6px;background:#aaa;bottom:-1px;border-radius:1px}
 #hint span:before{left:-2px}#hint span:after{right:-2px}
-#complete{position:absolute;right:4.1%;top:4%;z-index:6;font-size:13px;letter-spacing:.15em;border-bottom:1px solid #9f9f9f;padding:0 0 5px;color:#ccc}
-#complete:hover{color:white}
-#note{position:absolute;bottom:2.2%;right:4.1%;font-size:10px;color:#818181;z-index:4;max-width:29%;text-align:right;line-height:1.5}
 #experience,#ending{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center;overflow:hidden}
 #film{width:100%;height:100%;object-fit:contain;background:#000;display:block}
 #exit{position:absolute;z-index:3;right:clamp(18px,3vw,48px);top:clamp(16px,3vh,34px);color:#c9c9c9;font-size:13px;letter-spacing:.13em;text-shadow:0 1px 8px #000;background:#0006;padding:9px 12px}
 #exit:hover{color:#fff}
 #loading,#error,#startAgain{position:absolute;z-index:3;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;color:#bcbcbc;letter-spacing:.08em;text-align:center}
+#loading .spinner{display:block;width:30px;height:30px;border:2px solid #ffffff25;border-top-color:#e3e3e3;border-radius:50%;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 #startAgain{border-bottom:1px solid #999;padding:10px}
-#ending{z-index:30;text-align:center;padding:6vw;animation:ending 2.2s ease both}
+#ending{z-index:30;text-align:center;padding:6vw;animation:ending 1.2s ease both}
 @keyframes ending{from{opacity:0}to{opacity:1}}
-.final-copy{max-width:950px}
-.final-copy h1{font-size:clamp(25px,3vw,58px);font-weight:400;line-height:1.65;letter-spacing:.10em;margin:0;animation:appear 2.8s 1s both}
-.final-copy p{font-size:clamp(9px,.9vw,17px);line-height:1.8;letter-spacing:.16em;color:#888;margin:22px 0 0;animation:appear 2.8s 1.6s both}
-#reset{font-size:13px;color:#c9c9c9;letter-spacing:.19em;border-bottom:1px solid #888;padding:0 0 7px;margin-top:65px;animation:appear 2s 3s both}
+.final-copy{max-width:950px;opacity:1;transition:opacity 1s ease}
+.final-copy.leaving{opacity:0}
+.final-copy h1{font-size:clamp(25px,3vw,58px);font-weight:400;line-height:1.65;letter-spacing:.10em;margin:0;animation:appear 1.5s .35s both}
+.final-copy p{font-size:clamp(9px,.9vw,17px);line-height:1.8;letter-spacing:.16em;color:#888;margin:22px 0 0;animation:appear 1.5s .75s both}
+.final-title{animation:ending 1.7s ease both;text-align:center}
+.final-title h2{font-size:clamp(66px,10vw,180px);font-weight:400;letter-spacing:.08em;margin:0;line-height:1.15;padding-left:.08em}
+.final-title p{font-size:clamp(15px,2.05vw,36px);font-weight:400;letter-spacing:.16em;color:#ddd;margin:18px 0 0;line-height:1.2;padding-left:.16em}
+#reset{font-size:13px;color:#c9c9c9;letter-spacing:.19em;border-bottom:1px solid #888;padding:0 0 7px;margin-top:65px;animation:appear 1.6s 1.7s both}
 @keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(min-aspect-ratio:19/10) and (min-width:900px){.panel{width:30.5%}.graphic{height:20vh}.panel p{font-size:clamp(11px,.81vw,16px)}.panel .reflection{font-size:clamp(11px,.9vw,17px)}}
 @media(max-width:800px), (max-aspect-ratio:1/1){
@@ -84,8 +87,6 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
  .graphic{height:clamp(105px,26vw,220px)}
  .heading .zh{font-size:17px}.heading .en{font-size:10px;letter-spacing:0}
  .panel p{font-size:12px}.panel .reflection{font-size:12px}
- #complete{position:fixed;top:25px;right:5%;font-size:12px;background:#0009;padding:3px 2px 5px}
- #note{position:relative;bottom:auto;right:auto;max-width:none;order:4;margin-top:24px;text-align:center}
 }
 @media(max-width:460px){#panels{grid-template-columns:minmax(0,1fr);gap:32px}.graphic{height:185px}.heading .zh{font-size:20px}.heading .en{font-size:13px}.panel p{font-size:13px}.panel .reflection{font-size:14px}#bodyFrame{width:100%}#home{padding-bottom:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -121,10 +122,7 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
 .panel .signal{margin-top:4px}
 .panel .reflection{margin-top:6px;font-size:clamp(12px,1.05vw,18px);letter-spacing:.018em;color:#f2f2f2}
 #hint{bottom:2.1%;font-size:12px}
-#complete{right:2.5%;top:3.6%;font-size:13px}
 #homeReset{position:absolute;right:2.5%;top:3.6%;z-index:6;font-size:13px;letter-spacing:.15em;border-bottom:1px solid #9f9f9f;padding:0 0 5px;color:#ccc}
-#note{right:2.5%;bottom:1.5%;max-width:30%;font-size:10px}
-#ending .final-note{margin-top:24px;color:#858585;font-size:11px;letter-spacing:.035em}
 @media(min-width:801px) and (min-aspect-ratio:1/1) and (max-height:760px){
  .panel.upper{top:5%}.panel.lower{top:49.5%}
  .graphic{height:22vh}.panel.lower .graphic{height:18.3vh}
@@ -144,9 +142,8 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
  .graphic,.panel.lower .graphic{height:clamp(115px,28vw,240px)}
  .panel p,.panel .reflection{font-size:13px;line-height:1.55}.panel .load{font-size:14px}
  .heading .zh{font-size:19px}.heading .en{font-size:12px}
- #complete,#homeReset{position:fixed;top:25px;right:5%;background:#000b;font-size:12px;padding:3px 2px 5px}
+ #homeReset{position:fixed;top:25px;right:5%;background:#000b;font-size:12px;padding:3px 2px 5px}
  #hint{bottom:auto}
- #note{position:relative;bottom:auto;right:auto;max-width:none;font-size:10px}
 }
 @media(max-width:460px){.graphic,.panel.lower .graphic{height:190px}.panel[data-pain="head"] .graphic video{object-fit:contain;width:110%;height:110%}}
 </style>
@@ -191,20 +188,19 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
    <p class="reflection">忙着追赶时间，你有多久没有感受自己的心跳？</p>
   </section>
  </div>
- <div id="hint"><span aria-hidden="true"></span>戴上耳机，触碰身体的信号</div>
- <button id="complete" hidden>完成体验</button>
+ <div id="hint"><span aria-hidden="true"></span>戴上耳机，点击身体的发光点</div>
  <button id="homeReset" hidden>重新体验</button>
- <div id="note" hidden>以上行为与身体信号用于艺术体验中的生活场景联想，不作为医学诊断依据。</div>
 </main>
 <section id="experience" hidden aria-label="沉浸影像">
  <video id="film" playsinline preload="none"></video>
  <button id="exit" aria-label="退出影像">×　退出</button>
- <div id="loading" role="status" hidden>影像载入中</div>
+ <div id="loading" role="status" aria-label="正在加载" hidden><span class="spinner" aria-hidden="true"></span></div>
  <div id="error" role="alert" hidden>影像暂时无法播放，请退出后重试。</div>
  <button id="startAgain" hidden>播放影像</button>
 </section>
 <section id="ending" hidden>
- <div class="final-copy"><h1>别等疼痛越过阈值，<br>才开始倾听身体的声音。</h1><p>DO NOT WAIT FOR PAIN TO CROSS THE THRESHOLD BEFORE LISTENING TO YOUR BODY.</p><p class="final-note">以上行为与身体信号用于艺术体验中的生活场景联想，不作为医学诊断依据。</p><button id="reset">重新体验</button></div>
+ <div class="final-copy" id="finalCopy"><h1>别等疼痛越过阈值，<br>才开始倾听身体的声音。</h1><p>DO NOT WAIT FOR PAIN TO CROSS THE THRESHOLD BEFORE LISTENING TO YOUR BODY.</p></div>
+ <div class="final-title" id="finalTitle" hidden><h2>痛阈</h2><p>PAIN THRESHOLD</p><button id="reset">重新体验</button></div>
 </section>
 <script>
 (() => {
@@ -219,7 +215,7 @@ const data=[
 const $=id=>document.getElementById(id),home=$("home"),experience=$("experience"),frame=$("bodyFrame"),film=$("film"),lines=$("lines"),hotspots=$("hotspots"),exit=$("exit"),ending=$("ending"),connectors=$("connectors");
 const progressKey="pain-threshold-exhibit-v3";
 const visited=new Set();try{for(const id of JSON.parse(sessionStorage.getItem(progressKey)||"[]"))if(data.some(item=>item.id===id))visited.add(id)}catch{}
-let active=null,currentUrl=null,generation=0,controller=null,wasFull=!!document.fullscreenElement,raf=0,finishTimer=0,lastChunk=false,endWatch=0;
+let active=null,currentUrl=null,generation=0,controller=null,wasFull=!!document.fullscreenElement,raf=0,finishTimer=0,endingTimer=0,lastChunk=false,endWatch=0;
 for(const [i,item] of data.entries()){
  const pin=document.createElement("button");pin.className="pin";pin.type="button";pin.setAttribute("aria-label","体验"+item.zh);pin.style.setProperty("--delay",(-i*.7)+"s");pin.dataset.pain=item.id;pin.style.left=(item.x*100)+"%";pin.style.top=(item.y*100)+"%";
  hotspots.append(pin);item.pin=pin;item.panel=document.querySelector('.panel[data-pain="'+item.id+'"]');item.preview=item.panel.querySelector("video");item.line=document.createElementNS("http://www.w3.org/2000/svg","path");connectors.append(item.line);item.line.style.display="none";pin.addEventListener("click",()=>enter(item));
@@ -236,11 +232,11 @@ function cancelFinish(){clearTimeout(finishTimer);finishTimer=0}
 function playPreviews(){for(const item of data){if(visited.has(item.id)){if(!item.preview.src)item.preview.src=item.preview.dataset.src;item.preview.play().catch(()=>{})}}}
 function pausePreviews(){for(const item of data)item.preview.pause()}
 function showResults(){for(const item of data){const seen=visited.has(item.id);item.panel.classList.toggle("revealed",seen);item.panel.setAttribute("aria-hidden",String(!seen));item.pin.classList.toggle("visited",seen);item.pin.setAttribute("aria-label",(seen?"重新体验":"体验")+item.zh)}
- try{sessionStorage.setItem(progressKey,JSON.stringify([...visited]))}catch{} $("hint").hidden=visited.size===4;$("complete").hidden=visited.size!==4;$("homeReset").hidden=visited.size===0||visited.size===4;$("note").hidden=visited.size!==4;playPreviews();queueLayout();setTimeout(queueLayout,1150);
- cancelFinish();if(visited.size===4){finishTimer=setTimeout(()=>{if(!active&&!home.hidden)showEnding()},matchMedia("(max-width:800px), (max-aspect-ratio:1/1)").matches?50000:25000)}
+ try{sessionStorage.setItem(progressKey,JSON.stringify([...visited]))}catch{} $("hint").hidden=visited.size===4;$("homeReset").hidden=visited.size===0||visited.size===4;playPreviews();queueLayout();setTimeout(queueLayout,1150);
+ cancelFinish();if(visited.size===4){finishTimer=setTimeout(()=>{if(!active&&!home.hidden)showEnding()},3000)}
 }
-function showEnding(){if(active||visited.size!==4)return;cancelFinish();pausePreviews();home.hidden=true;ending.hidden=false;$("reset").focus({preventScroll:true})}
-function reset(){cancelFinish();ending.hidden=true;visited.clear();for(const item of data){item.preview.pause();item.preview.removeAttribute("src");item.preview.load()}home.hidden=false;showResults();window.scrollTo(0,0)}
+function showEnding(){if(active||visited.size!==4)return;cancelFinish();clearTimeout(endingTimer);pausePreviews();const copy=$("finalCopy"),title=$("finalTitle");copy.classList.remove("leaving");copy.hidden=false;title.hidden=true;home.hidden=true;ending.hidden=false;endingTimer=setTimeout(()=>{copy.classList.add("leaving");endingTimer=setTimeout(()=>{copy.hidden=true;title.hidden=false;endingTimer=0},matchMedia("(prefers-reduced-motion: reduce)").matches?0:1000)},6000)}
+function reset(){cancelFinish();clearTimeout(endingTimer);endingTimer=0;ending.hidden=true;$("finalCopy").classList.remove("leaving");$("finalCopy").hidden=false;$("finalTitle").hidden=true;visited.clear();for(const item of data){item.preview.pause();item.preview.removeAttribute("src");item.preview.load()}home.hidden=false;showResults();window.scrollTo(0,0)}
 function still(token){return active&&token===generation}
 function playNow(token){const p=film.play();if(p&&p.catch)p.catch(()=>{if(!still(token))return;if(film.error){$("loading").hidden=true;$("error").hidden=false}else{$("loading").hidden=true;$("startAgain").hidden=false}})}
 function awaitEvent(el,event,signal){
@@ -303,7 +299,7 @@ film.addEventListener("ended",()=>leave());
 film.addEventListener("error",()=>{if(active){$("loading").hidden=true;$("startAgain").hidden=true;$("error").hidden=false}});
 exit.addEventListener("click",()=>leave());
 $("startAgain").addEventListener("click",()=>{if(active){$("startAgain").hidden=true;playNow(generation)}});
-$("complete").addEventListener("click",showEnding);$("reset").addEventListener("click",reset);$("homeReset").addEventListener("click",reset);
+$("reset").addEventListener("click",reset);$("homeReset").addEventListener("click",reset);
 document.addEventListener("fullscreenchange",()=>{const full=!!document.fullscreenElement;if(wasFull&&!full&&active)leave();wasFull=full;queueLayout()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active){e.preventDefault();leave()}else if(!active&&ending.hidden&&/^[1-4]$/.test(e.key)){e.preventDefault();enter(data[Number(e.key)-1])}});
 window.addEventListener("resize",queueLayout);$("bodyImage").addEventListener("load",queueLayout);if(document.fonts)document.fonts.ready.then(queueLayout);showResults();
