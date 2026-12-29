@@ -155,7 +155,7 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
 <main id="home">
  <canvas id="lines" aria-hidden="true"></canvas>
  <header class="masthead"><strong>痛阈</strong><div class="english">PAIN<br>THRESHOLD</div></header>
- <div id="bodyFrame"><img id="bodyImage" src="assets/body-v4.png" alt="半透明人体，四处发光的位置可触碰以体验疼痛的音画表达"><div id="hotspots"></div></div>
+ <div id="bodyFrame"><img id="bodyImage" src="assets/body-v5.png" alt="半透明人体，四处发光的位置可触碰以体验疼痛的音画表达"><div id="hotspots"></div></div>
  <svg id="connectors" aria-hidden="true"></svg>
  <div id="panels">
   <section class="panel upper left" data-pain="ear">
@@ -211,10 +211,10 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
 'use strict';
 const manifest={"head":{"mime":"video/mp4; codecs=\"avc1.4d4028, mp4a.40.2\"","chunks":["media/head/init.mp4","media/head/part-001.m4s","media/head/part-002.m4s","media/head/part-003.m4s","media/head/part-004.m4s","media/head/part-005.m4s","media/head/part-006.m4s","media/head/part-007.m4s","media/head/part-008.m4s","media/head/part-009.m4s","media/head/part-010.m4s","media/head/part-011.m4s","media/head/part-012.m4s","media/head/part-013.m4s","media/head/part-014.m4s","media/head/part-015.m4s","media/head/part-016.m4s","media/head/part-017.m4s","media/head/part-018.m4s","media/head/part-019.m4s","media/head/part-020.m4s","media/head/part-021.m4s","media/head/part-022.m4s","media/head/part-023.m4s","media/head/part-024.m4s","media/head/part-025.m4s","media/head/part-026.m4s","media/head/part-027.m4s","media/head/part-028.m4s","media/head/part-029.m4s","media/head/part-030.m4s","media/head/part-031.m4s","media/head/part-032.m4s"],"duration":79.11},"ear":{"mime":"video/mp4; codecs=\"avc1.4d4028, mp4a.40.2\"","chunks":["media/ear/init.mp4","media/ear/part-001.m4s","media/ear/part-002.m4s","media/ear/part-003.m4s","media/ear/part-004.m4s","media/ear/part-005.m4s","media/ear/part-006.m4s","media/ear/part-007.m4s","media/ear/part-008.m4s","media/ear/part-009.m4s","media/ear/part-010.m4s","media/ear/part-011.m4s","media/ear/part-012.m4s","media/ear/part-013.m4s","media/ear/part-014.m4s","media/ear/part-015.m4s","media/ear/part-016.m4s","media/ear/part-017.m4s","media/ear/part-018.m4s","media/ear/part-019.m4s","media/ear/part-020.m4s","media/ear/part-021.m4s","media/ear/part-022.m4s","media/ear/part-023.m4s","media/ear/part-024.m4s","media/ear/part-025.m4s","media/ear/part-026.m4s","media/ear/part-027.m4s","media/ear/part-028.m4s","media/ear/part-029.m4s","media/ear/part-030.m4s"],"duration":74.373},"heart":{"mime":"video/mp4; codecs=\"avc1.4d4028, mp4a.40.2\"","chunks":["media/heart/init.mp4","media/heart/part-001.m4s","media/heart/part-002.m4s","media/heart/part-003.m4s","media/heart/part-004.m4s","media/heart/part-005.m4s","media/heart/part-006.m4s","media/heart/part-007.m4s","media/heart/part-008.m4s","media/heart/part-009.m4s","media/heart/part-010.m4s","media/heart/part-011.m4s","media/heart/part-012.m4s","media/heart/part-013.m4s","media/heart/part-014.m4s","media/heart/part-015.m4s","media/heart/part-016.m4s"],"duration":39.985},"joint":{"mime":"video/mp4; codecs=\"avc1.4d4028, mp4a.40.2\"","chunks":["media/joint/init.mp4","media/joint/part-001.m4s","media/joint/part-002.m4s","media/joint/part-003.m4s","media/joint/part-004.m4s","media/joint/part-005.m4s","media/joint/part-006.m4s","media/joint/part-007.m4s","media/joint/part-008.m4s","media/joint/part-009.m4s","media/joint/part-010.m4s","media/joint/part-011.m4s","media/joint/part-012.m4s","media/joint/part-013.m4s","media/joint/part-014.m4s","media/joint/part-015.m4s","media/joint/part-016.m4s","media/joint/part-017.m4s","media/joint/part-018.m4s","media/joint/part-019.m4s","media/joint/part-020.m4s","media/joint/part-021.m4s","media/joint/part-022.m4s","media/joint/part-023.m4s","media/joint/part-024.m4s","media/joint/part-025.m4s","media/joint/part-026.m4s","media/joint/part-027.m4s","media/joint/part-028.m4s","media/joint/part-029.m4s","media/joint/part-030.m4s","media/joint/part-031.m4s"],"duration":76.649}};
 const data=[
- {id:"head",zh:"头痛",x:602/1060,y:198/1484},
- {id:"ear",zh:"耳朵痛",x:662/1060,y:260/1484},
- {id:"heart",zh:"心痛",x:499/1060,y:881/1484},
- {id:"joint",zh:"关节痛",x:168/1060,y:1072/1484}
+ {id:"head",zh:"头痛",x:602/1060,y:196/1484},
+ {id:"ear",zh:"耳朵痛",x:669/1060,y:245/1484},
+ {id:"heart",zh:"心痛",x:494/1060,y:782/1484},
+ {id:"joint",zh:"关节痛",x:163/1060,y:1075/1484}
 ];
 const $=id=>document.getElementById(id),home=$("home"),experience=$("experience"),frame=$("bodyFrame"),film=$("film"),lines=$("lines"),hotspots=$("hotspots"),exit=$("exit"),ending=$("ending"),connectors=$("connectors");
 const progressKey="pain-threshold-exhibit-v3";
