@@ -89,47 +89,112 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
 }
 @media(max-width:460px){#panels{grid-template-columns:minmax(0,1fr);gap:32px}.graphic{height:185px}.heading .zh{font-size:20px}.heading .en{font-size:13px}.panel p{font-size:13px}.panel .reflection{font-size:14px}#bodyFrame{width:100%}#home{padding-bottom:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Exhibition-board composition: open visuals, generous media, fine folded leader lines. */
+#lines{opacity:.21}
+.masthead{top:3.6%;left:2.5%;display:block}
+.masthead strong{font-size:clamp(27px,2.7vw,47px);font-weight:400;letter-spacing:.02em}
+.masthead .english{border:0;padding:0;margin-top:7px;font-size:clamp(14px,1.34vw,24px);line-height:1.15;letter-spacing:.035em}
+#bodyFrame{height:88%;top:12%;left:50%}
+#connectors path{stroke:#ddd;stroke-width:1;opacity:.9;stroke-linejoin:round;stroke-linecap:round}
+.panel{width:28.5%;transform:translateY(6px);transition:opacity .8s ease,transform .8s ease,visibility .8s}
+.panel.upper{top:5.4%}
+.panel.lower{top:50.5%}
+.panel.upper.left{left:9.7%}
+.panel.lower.left{left:7.2%}
+.panel.upper.right{right:4.6%;width:26%}
+.panel.lower.right{right:3%;width:25.2%}
+.graphic{height:clamp(100px,23vh,310px);margin-bottom:1vh;overflow:hidden;background:transparent}
+.panel.lower .graphic{height:clamp(92px,19.3vh,275px)}
+.graphic video{width:100%;height:100%;object-fit:contain;mix-blend-mode:screen}
+.panel[data-pain="ear"] .graphic video{width:112%;height:112%;object-fit:contain}
+.panel[data-pain="head"] .graphic video{width:116%;height:116%;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 89%,transparent);mask-composite:intersect}
+.panel[data-pain="joint"] .graphic video{width:158%;height:178%;object-fit:contain;transform:translateX(-4%)}
+.panel[data-pain="heart"] .graphic video{width:100%;height:100%;object-fit:contain}
+.heading{padding-bottom:7px;border-color:#d0d0d0}
+.heading .zh{font-size:clamp(18px,1.65vw,29px);letter-spacing:.07em;font-weight:400}
+.heading .zh::before{display:none}
+.heading .en{font-size:clamp(12px,1.2vw,21px);font-weight:400;letter-spacing:.035em}
+.panel p{margin:5px 0 0;line-height:1.45;font-size:clamp(12px,1.03vw,18px);font-weight:400;color:#d0d0d0}
+.panel p b{font-weight:500;color:#fff}
+.panel .load{font-size:clamp(12px,1.1vw,19px);margin-top:7px;letter-spacing:.075em;color:#eee}
+.panel .behaviors{margin-top:2px}
+.panel .signal{margin-top:4px}
+.panel .reflection{margin-top:6px;font-size:clamp(12px,1.05vw,18px);letter-spacing:.018em;color:#f2f2f2}
+#hint{bottom:2.1%;font-size:12px}
+#complete{right:2.5%;top:3.6%;font-size:13px}
+#homeReset{position:absolute;right:2.5%;top:3.6%;z-index:6;font-size:13px;letter-spacing:.15em;border-bottom:1px solid #9f9f9f;padding:0 0 5px;color:#ccc}
+#note{right:2.5%;bottom:1.5%;max-width:30%;font-size:10px}
+#ending .final-note{margin-top:24px;color:#858585;font-size:11px;letter-spacing:.035em}
+@media(min-width:801px) and (min-aspect-ratio:1/1) and (max-height:760px){
+ .panel.upper{top:5%}.panel.lower{top:49.5%}
+ .graphic{height:22vh}.panel.lower .graphic{height:18.3vh}
+ .panel p{font-size:clamp(11px,1.0vw,14px);line-height:1.4}
+ .panel .load{font-size:clamp(12px,1.07vw,15px)}
+ .panel .reflection{font-size:clamp(11px,1.03vw,14px)}
+}
+@media(min-width:801px) and (min-aspect-ratio:19/10){
+ .panel{width:29%}.panel.upper.left{left:8%}.panel.lower.left{left:6%}.panel.upper.right{right:6%}
+ .panel p,.panel .reflection{font-size:clamp(11px,.87vw,16px)}
+ .panel .load{font-size:clamp(12px,.94vw,17px)}
+}
+@media(max-width:800px), (max-aspect-ratio:1/1){
+ .masthead{top:19px;left:5%}.masthead strong{font-size:26px}.masthead .english{font-size:10px;line-height:1.1;margin-top:4px}
+ #bodyFrame{height:auto;top:auto;left:auto;margin-top:92px}
+ .panel,.panel.upper.left,.panel.lower.left,.panel.upper.right,.panel.lower.right{width:100%;top:auto}
+ .graphic,.panel.lower .graphic{height:clamp(115px,28vw,240px)}
+ .panel p,.panel .reflection{font-size:13px;line-height:1.55}.panel .load{font-size:14px}
+ .heading .zh{font-size:19px}.heading .en{font-size:12px}
+ #complete,#homeReset{position:fixed;top:25px;right:5%;background:#000b;font-size:12px;padding:3px 2px 5px}
+ #hint{bottom:auto}
+ #note{position:relative;bottom:auto;right:auto;max-width:none;font-size:10px}
+}
+@media(max-width:460px){.graphic,.panel.lower .graphic{height:190px}.panel[data-pain="head"] .graphic video{object-fit:contain;width:110%;height:110%}}
 </style>
 </head>
 <body>
 <main id="home">
  <canvas id="lines" aria-hidden="true"></canvas>
  <header class="masthead"><strong>痛阈</strong><div class="english">PAIN<br>THRESHOLD</div></header>
- <div id="bodyFrame"><img id="bodyImage" src="assets/body.webp" alt="半透明人体，四处发光的位置可触碰以体验疼痛的音画表达"><div id="hotspots"></div></div>
+ <div id="bodyFrame"><img id="bodyImage" src="assets/body-v3.png" alt="半透明人体，四处发光的位置可触碰以体验疼痛的音画表达"><div id="hotspots"></div></div>
  <svg id="connectors" aria-hidden="true"></svg>
  <div id="panels">
   <section class="panel upper left" data-pain="ear">
    <div class="graphic"><video muted playsinline loop preload="none" poster="assets/ear.jpg" data-src="assets/ear-loop.mp4" aria-hidden="true"></video></div>
    <div class="heading"><span class="zh">耳朵痛</span><span class="en">EAR PAIN</span></div>
-   <p><b>感官负荷</b>　长时间佩戴耳机 · 音量过高 · 嘈杂环境 · 耳机压迫 · 频繁刺激耳道</p>
-   <p class="signal"><b>身体信号</b>　闷胀、刺痛、异物感、耳鸣</p>
+   <p class="load"><b>感官负荷</b></p>
+   <p class="behaviors">长时间佩戴耳机、过高音量、嘈杂环境、耳机压迫、频繁刺激耳道。</p>
+   <p class="signal"><b>身体信号：</b> 闷胀、刺痛、异物感、耳鸣。</p>
    <p class="reflection">你听见了整个世界，却忽略了自己的声音。</p>
   </section>
   <section class="panel upper right" data-pain="head">
    <div class="graphic"><video muted playsinline loop preload="none" poster="assets/head.jpg" data-src="assets/head-loop.mp4" aria-hidden="true"></video></div>
    <div class="heading"><span class="zh">头痛</span><span class="en">HEADACHE</span></div>
-   <p><b>精神负荷</b>　持续用脑 · 长时间注视屏幕 · 熬夜与作息紊乱 · 低头伏案 · 精神紧张</p>
-   <p class="signal"><b>身体信号</b>　昏沉、紧绷、搏动感、压迫感</p>
+   <p class="load"><b>精神负荷</b></p>
+   <p class="behaviors">持续用脑、长时间注视屏幕、熬夜与作息紊乱、低头伏案、精神紧张。</p>
+   <p class="signal"><b>身体信号：</b> 昏沉、紧绷、搏动感、压迫感。</p>
    <p class="reflection">思绪从未停下，身体却早已发出信号。</p>
   </section>
   <section class="panel lower left" data-pain="joint">
    <div class="graphic"><video muted playsinline loop preload="none" poster="assets/joint.jpg" data-src="assets/joint-loop.mp4" aria-hidden="true"></video></div>
    <div class="heading"><span class="zh">关节痛</span><span class="en">JOINT PAIN</span></div>
-   <p><b>姿态负荷</b>　久坐办公 · 固定姿势 · 反复操作键盘与鼠标 · 重复性劳动 · 过度运动</p>
-   <p class="signal"><b>身体信号</b>　酸胀、僵硬、牵拉感、活动受限</p>
+   <p class="load"><b>姿态负荷</b></p>
+   <p class="behaviors">久坐办公、固定姿势、反复操作键盘与鼠标、重复性劳动、过度运动。</p>
+   <p class="signal"><b>身体信号：</b> 酸胀、僵硬、牵拉感、活动受限。</p>
    <p class="reflection">我们习惯不断向前，却忘了身体也需要停留。</p>
   </section>
   <section class="panel lower right" data-pain="heart">
    <div class="graphic"><video muted playsinline loop preload="none" poster="assets/heart.jpg" data-src="assets/heart-loop.mp4" aria-hidden="true"></video></div>
    <div class="heading"><span class="zh">心痛</span><span class="en">HEART PAIN</span></div>
-   <p><b>心理与生理负荷</b>　工作与学业压力 · 持续焦虑 · 精神紧张 · 情绪波动 · 过度劳累</p>
-   <p class="signal"><b>身体信号</b>　胸闷、紧缩感、压迫感、胸部不适</p>
+   <p class="load"><b>心理与生理负荷</b></p>
+   <p class="behaviors">工作与学业压力、持续焦虑、精神紧张、情绪波动、过度劳累。</p>
+   <p class="signal"><b>身体信号：</b> 胸闷、紧缩感、压迫感、胸部不适。</p>
    <p class="reflection">忙着追赶时间，你有多久没有感受自己的心跳？</p>
   </section>
  </div>
  <div id="hint"><span aria-hidden="true"></span>戴上耳机，触碰身体的信号</div>
  <button id="complete" hidden>完成体验</button>
- <div id="note" hidden>以上为艺术表达，不作为医学诊断依据。突发或持续胸痛请及时就医。</div>
+ <button id="homeReset" hidden>重新体验</button>
+ <div id="note" hidden>以上行为与身体信号用于艺术体验中的生活场景联想，不作为医学诊断依据。</div>
 </main>
 <section id="experience" hidden aria-label="沉浸影像">
  <video id="film" playsinline preload="none"></video>
@@ -139,7 +204,7 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
  <button id="startAgain" hidden>播放影像</button>
 </section>
 <section id="ending" hidden>
- <div class="final-copy"><h1>别等疼痛越过阈值，<br>才开始倾听身体的声音。</h1><p>LISTEN TO YOUR BODY BEFORE PAIN CROSSES THE THRESHOLD.</p><button id="reset">重新体验</button></div>
+ <div class="final-copy"><h1>别等疼痛越过阈值，<br>才开始倾听身体的声音。</h1><p>DO NOT WAIT FOR PAIN TO CROSS THE THRESHOLD BEFORE LISTENING TO YOUR BODY.</p><p class="final-note">以上行为与身体信号用于艺术体验中的生活场景联想，不作为医学诊断依据。</p><button id="reset">重新体验</button></div>
 </section>
 <script>
 (() => {
@@ -148,29 +213,30 @@ const manifest={"head":{"mime":"video/mp4; codecs=\"avc1.4d4028, mp4a.40.2\"","c
 const data=[
  {id:"head",zh:"头痛",x:1-463/1097,y:190/1434},
  {id:"ear",zh:"耳朵痛",x:1-406/1097,y:235/1434},
- {id:"heart",zh:"心痛",x:1-680/1097,y:677/1434},
- {id:"joint",zh:"关节痛",x:1-889/1097,y:1035/1434}
+ {id:"heart",zh:"心痛",x:1-457/1097,y:765/1434},
+ {id:"joint",zh:"关节痛",x:1-892/1097,y:1037/1434}
 ];
 const $=id=>document.getElementById(id),home=$("home"),experience=$("experience"),frame=$("bodyFrame"),film=$("film"),lines=$("lines"),hotspots=$("hotspots"),exit=$("exit"),ending=$("ending"),connectors=$("connectors");
-const visited=new Set();
-let active=null,currentUrl=null,generation=0,controller=null,wasFull=!!document.fullscreenElement,raf=0,finishTimer=0;
+const progressKey="pain-threshold-exhibit-v3";
+const visited=new Set();try{for(const id of JSON.parse(sessionStorage.getItem(progressKey)||"[]"))if(data.some(item=>item.id===id))visited.add(id)}catch{}
+let active=null,currentUrl=null,generation=0,controller=null,wasFull=!!document.fullscreenElement,raf=0,finishTimer=0,lastChunk=false,endWatch=0;
 for(const [i,item] of data.entries()){
  const pin=document.createElement("button");pin.className="pin";pin.type="button";pin.setAttribute("aria-label","体验"+item.zh);pin.style.setProperty("--delay",(-i*.7)+"s");pin.dataset.pain=item.id;pin.style.left=(item.x*100)+"%";pin.style.top=(item.y*100)+"%";
  hotspots.append(pin);item.pin=pin;item.panel=document.querySelector('.panel[data-pain="'+item.id+'"]');item.preview=item.panel.querySelector("video");item.line=document.createElementNS("http://www.w3.org/2000/svg","path");connectors.append(item.line);item.line.style.display="none";pin.addEventListener("click",()=>enter(item));
 }
 function drawLines(W,H){
  const dpr=Math.min(devicePixelRatio||1,2);lines.width=Math.round(W*dpr);lines.height=Math.round(H*dpr);const ctx=lines.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);ctx.lineWidth=.7;ctx.strokeStyle="#4b4b4b";
- for(let i=0;i<27;i++){const y=(i-3)*H/20;ctx.beginPath();for(let px=0;px<=W;px+=7){const t=px/W;const z=y+Math.sin(t*3.5+i*.11)*H*.12+Math.sin(t*5.4-i*.25)*H*.038;if(!px)ctx.moveTo(px,z);else ctx.lineTo(px,z)}ctx.stroke()}
+ for(let i=0;i<12;i++){const group=Math.floor(i/4),y=[.23,.58,.89][group]*H+(i%4-1.5)*H*.013;ctx.beginPath();for(let px=0;px<=W;px+=5){const t=px/W;const z=y+Math.sin(t*7.3+group*1.6+i*.07)*H*.065+Math.sin(t*16-i*.23)*H*.018;if(!px)ctx.moveTo(px,z);else ctx.lineTo(px,z)}ctx.stroke()}
 }
 function layout(){if(home.hidden)return;const r=frame.getBoundingClientRect(),base=home.getBoundingClientRect();drawLines(lines.clientWidth,lines.clientHeight);connectors.setAttribute("viewBox","0 0 "+base.width+" "+base.height);
- for(const item of data){if(!visited.has(item.id)){item.line.style.display="none";continue}const hr=item.panel.querySelector(".heading").getBoundingClientRect();const left=item.panel.classList.contains("left");const x0=r.left-base.left+r.width*item.x,y0=r.top-base.top+r.height*item.y,x1=(left?hr.right:hr.left)-base.left,y1=hr.bottom-base.top;const elbow=left?x1+18:x1-18;item.line.setAttribute("d","M "+x0+" "+y0+" L "+elbow+" "+y1+" L "+x1+" "+y1);item.line.style.display=""}
+ for(const item of data){if(!visited.has(item.id)){item.line.style.display="none";continue}const hr=item.panel.querySelector(".heading").getBoundingClientRect();const left=item.panel.classList.contains("left");const x0=r.left-base.left+r.width*item.x,y0=r.top-base.top+r.height*item.y,x1=(left?hr.right:hr.left)-base.left,y1=hr.bottom-base.top;const dir=left?-1:1;let pts;if(item.id==="head"){pts=[[x0,y0],[x0+(x1-x0)*.47,y0],[x1-22,y1],[x1,y1]]}else if(item.id==="joint"){pts=[[x0,y0],[x1+base.width*.037,y1+base.height*.026],[x1,y1]]}else if(item.id==="heart"){pts=[[x0,y0],[x1-base.width*.025,y1-base.height*.055],[x1,y1]]}else{pts=[[x0,y0],[x1+base.width*.024,y1],[x1,y1]]}item.line.setAttribute("d",pts.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" "));item.line.style.display=""}
 }
 function queueLayout(){cancelAnimationFrame(raf);raf=requestAnimationFrame(layout)}
 function cancelFinish(){clearTimeout(finishTimer);finishTimer=0}
 function playPreviews(){for(const item of data){if(visited.has(item.id)){if(!item.preview.src)item.preview.src=item.preview.dataset.src;item.preview.play().catch(()=>{})}}}
 function pausePreviews(){for(const item of data)item.preview.pause()}
 function showResults(){for(const item of data){const seen=visited.has(item.id);item.panel.classList.toggle("revealed",seen);item.panel.setAttribute("aria-hidden",String(!seen));item.pin.classList.toggle("visited",seen);item.pin.setAttribute("aria-label",(seen?"重新体验":"体验")+item.zh)}
- $("hint").hidden=visited.size===4;$("complete").hidden=visited.size!==4;$("note").hidden=visited.size!==4;playPreviews();queueLayout();setTimeout(queueLayout,1150);
+ try{sessionStorage.setItem(progressKey,JSON.stringify([...visited]))}catch{} $("hint").hidden=visited.size===4;$("complete").hidden=visited.size!==4;$("homeReset").hidden=visited.size===0||visited.size===4;$("note").hidden=visited.size!==4;playPreviews();queueLayout();setTimeout(queueLayout,1150);
  cancelFinish();if(visited.size===4){finishTimer=setTimeout(()=>{if(!active&&!home.hidden)showEnding()},matchMedia("(max-width:800px), (max-aspect-ratio:1/1)").matches?50000:25000)}
 }
 function showEnding(){if(active||visited.size!==4)return;cancelFinish();pausePreviews();home.hidden=true;ending.hidden=false;$("reset").focus({preventScroll:true})}
@@ -201,42 +267,51 @@ async function loadRemote(id,token,signal){
     if(!still(token))return;
     await append(sb,chunk,signal);
   }
-  if(still(token)&&ms.readyState==="open")ms.endOfStream();
+  if(still(token)&&ms.readyState==="open"){lastChunk=true;ms.endOfStream();checkEnd()}
  }else{
   // Compatible fallback: assemble the original fragmented MP4 when MSE is not offered.
   const chunks=[];for(const path of spec.chunks){chunks.push(await fetchChunk(path,signal));if(!still(token))return}
   if(!still(token))return;
-  currentUrl=URL.createObjectURL(new Blob(chunks,{type:"video/mp4"}));film.src=currentUrl;playNow(token);
+  lastChunk=true;currentUrl=URL.createObjectURL(new Blob(chunks,{type:"video/mp4"}));film.src=currentUrl;playNow(token);
  }
 }
 
 function enter(item){
  if(active||!ending.hidden)return;
- cancelFinish();pausePreviews();active=item.id;const token=++generation;controller=new AbortController();
+ cancelFinish();pausePreviews();active=item.id;lastChunk=false;clearTimeout(endWatch);endWatch=0;const token=++generation;controller=new AbortController();
  home.hidden=true;experience.hidden=false;$("loading").hidden=false;$("error").hidden=true;$("startAgain").hidden=true;
  film.setAttribute("aria-label",item.zh+"音画影像");film.volume=.42;film.muted=false;
  if(!document.fullscreenElement&&document.documentElement.requestFullscreen){try{document.documentElement.requestFullscreen().catch(()=>{})}catch{}}
- if(location.protocol==="file:"){film.src="../media/"+item.id+".mp4";playNow(token)}
+ if(location.protocol==="file:"){lastChunk=true;film.src="../media/"+item.id+".mp4";playNow(token)}
  else{loadRemote(item.id,token,controller.signal).catch(err=>{if(still(token)&&err.name!=="AbortError"){$("loading").hidden=true;$("error").hidden=false;console.error(err)}})}
 }
 function leave(completed=false){
  if(!active)return;const id=active;++generation;active=null;if(controller){controller.abort();controller=null}
  film.pause();film.removeAttribute("src");film.load();if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null}
- if(completed===true)visited.add(id);
+ if(completed===true)visited.add(id);clearTimeout(endWatch);endWatch=0;lastChunk=false;
  experience.hidden=true;home.hidden=false;$("loading").hidden=true;$("startAgain").hidden=true;$("error").hidden=true;
- showResults();window.scrollTo(0,0);
+ showResults();window.scrollTo(0,0);if(!completed&&!visited.has(id)){$("hint").lastChild.textContent="完整观看影像后，图文会自动浮现";setTimeout(()=>{$("hint").lastChild.textContent="戴上耳机，触碰身体的信号"},4200)}
 }
 film.addEventListener("playing",()=>{if(active){$("loading").hidden=true;$("startAgain").hidden=true;$("error").hidden=true}});
+function atEnd(){if(!active||!lastChunk||!film.duration||film.seeking)return false;const expected=manifest[active].duration;const duration=Number.isFinite(film.duration)?Math.min(film.duration,expected):expected;return film.currentTime>=duration-.38}
+function checkEnd(){if(!atEnd())return;clearTimeout(endWatch);const token=generation;endWatch=setTimeout(()=>{if(still(token)&&atEnd())leave(true)},800)}
+film.addEventListener("timeupdate",checkEnd);
+film.addEventListener("pause",checkEnd);
+film.addEventListener("waiting",checkEnd);
+film.addEventListener("stalled",checkEnd);
 film.addEventListener("ended",()=>leave(true));
 film.addEventListener("error",()=>{if(active){$("loading").hidden=true;$("startAgain").hidden=true;$("error").hidden=false}});
-exit.addEventListener("click",()=>leave(false));
+exit.addEventListener("click",()=>leave(atEnd()));
 $("startAgain").addEventListener("click",()=>{if(active){$("startAgain").hidden=true;playNow(generation)}});
-$("complete").addEventListener("click",showEnding);$("reset").addEventListener("click",reset);
-document.addEventListener("fullscreenchange",()=>{const full=!!document.fullscreenElement;if(wasFull&&!full&&active)leave(false);wasFull=full;queueLayout()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active){e.preventDefault();leave(false)}else if(!active&&ending.hidden&&/^[1-4]$/.test(e.key)){e.preventDefault();enter(data[Number(e.key)-1])}});
+$("complete").addEventListener("click",showEnding);$("reset").addEventListener("click",reset);$("homeReset").addEventListener("click",reset);
+document.addEventListener("fullscreenchange",()=>{const full=!!document.fullscreenElement;if(wasFull&&!full&&active)leave(atEnd());wasFull=full;queueLayout()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active){e.preventDefault();leave(atEnd())}else if(!active&&ending.hidden&&/^[1-4]$/.test(e.key)){e.preventDefault();enter(data[Number(e.key)-1])}});
 window.addEventListener("resize",queueLayout);$("bodyImage").addEventListener("load",queueLayout);if(document.fonts)document.fonts.ready.then(queueLayout);showResults();
 })();
 </script>
 </body>
 </html>
+
+
+
 
