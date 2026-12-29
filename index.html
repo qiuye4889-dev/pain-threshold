@@ -17,7 +17,7 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
 .masthead{position:absolute;top:4%;left:4%;display:flex;align-items:center;gap:14px;z-index:5;user-select:none}
 .masthead strong{font-size:clamp(25px,2.35vw,46px);font-weight:500;letter-spacing:.09em;line-height:1}
 .masthead .english{font-size:clamp(10px,1.05vw,17px);font-weight:400;letter-spacing:.055em;line-height:1.06;border-left:1px solid #737373;padding-left:12px}
-#bodyFrame{height:96%;aspect-ratio:1097/1434;position:absolute;top:4%;left:50%;transform:translateX(-50%);z-index:1}
+#bodyFrame{height:96%;aspect-ratio:1060/1484;position:absolute;top:4%;left:50%;transform:translateX(-50%);z-index:1}
 #bodyImage{width:100%;height:100%;display:block;object-fit:contain;user-select:none;pointer-events:none}
 #hotspots{position:absolute;inset:0;z-index:5;pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-50%);width:clamp(24px,3.3vh,42px);height:clamp(24px,3.3vh,42px);border-radius:50%;pointer-events:auto;touch-action:manipulation;padding:0;isolation:isolate}
@@ -72,7 +72,7 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
  #home{height:auto;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:0 5% 42px}
  .masthead{top:22px;left:5%}.masthead strong{font-size:27px}
  #lines{height:100svh}
- #bodyFrame{position:relative;top:auto;left:auto;transform:none;margin-top:72px;width:min(90%,560px);height:auto;aspect-ratio:1097/1434;flex-shrink:0}
+ #bodyFrame{position:relative;top:auto;left:auto;transform:none;margin-top:72px;width:min(90%,560px);height:auto;aspect-ratio:1060/1484;flex-shrink:0}
  #bodyImage{position:absolute;inset:0}
  #hotspots{position:absolute}
  .pin{width:clamp(24px,5.8vw,38px);height:clamp(24px,5.8vw,38px)}
@@ -155,7 +155,7 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
 <main id="home">
  <canvas id="lines" aria-hidden="true"></canvas>
  <header class="masthead"><strong>痛阈</strong><div class="english">PAIN<br>THRESHOLD</div></header>
- <div id="bodyFrame"><img id="bodyImage" src="assets/body-v3-left.png" alt="半透明人体，四处发光的位置可触碰以体验疼痛的音画表达"><div id="hotspots"></div></div>
+ <div id="bodyFrame"><img id="bodyImage" src="assets/body-v4.png" alt="半透明人体，四处发光的位置可触碰以体验疼痛的音画表达"><div id="hotspots"></div></div>
  <svg id="connectors" aria-hidden="true"></svg>
  <div id="panels">
   <section class="panel upper left" data-pain="ear">
@@ -211,10 +211,10 @@ button:focus-visible{outline:1px solid #ed8769;outline-offset:6px}
 'use strict';
 const manifest={"head":{"mime":"video/mp4; codecs=\"avc1.4d4028, mp4a.40.2\"","chunks":["media/head/init.mp4","media/head/part-001.m4s","media/head/part-002.m4s","media/head/part-003.m4s","media/head/part-004.m4s","media/head/part-005.m4s","media/head/part-006.m4s","media/head/part-007.m4s","media/head/part-008.m4s","media/head/part-009.m4s","media/head/part-010.m4s","media/head/part-011.m4s","media/head/part-012.m4s","media/head/part-013.m4s","media/head/part-014.m4s","media/head/part-015.m4s","media/head/part-016.m4s","media/head/part-017.m4s","media/head/part-018.m4s","media/head/part-019.m4s","media/head/part-020.m4s","media/head/part-021.m4s","media/head/part-022.m4s","media/head/part-023.m4s","media/head/part-024.m4s","media/head/part-025.m4s","media/head/part-026.m4s","media/head/part-027.m4s","media/head/part-028.m4s","media/head/part-029.m4s","media/head/part-030.m4s","media/head/part-031.m4s","media/head/part-032.m4s"],"duration":79.11},"ear":{"mime":"video/mp4; codecs=\"avc1.4d4028, mp4a.40.2\"","chunks":["media/ear/init.mp4","media/ear/part-001.m4s","media/ear/part-002.m4s","media/ear/part-003.m4s","media/ear/part-004.m4s","media/ear/part-005.m4s","media/ear/part-006.m4s","media/ear/part-007.m4s","media/ear/part-008.m4s","media/ear/part-009.m4s","media/ear/part-010.m4s","media/ear/part-011.m4s","media/ear/part-012.m4s","media/ear/part-013.m4s","media/ear/part-014.m4s","media/ear/part-015.m4s","media/ear/part-016.m4s","media/ear/part-017.m4s","media/ear/part-018.m4s","media/ear/part-019.m4s","media/ear/part-020.m4s","media/ear/part-021.m4s","media/ear/part-022.m4s","media/ear/part-023.m4s","media/ear/part-024.m4s","media/ear/part-025.m4s","media/ear/part-026.m4s","media/ear/part-027.m4s","media/ear/part-028.m4s","media/ear/part-029.m4s","media/ear/part-030.m4s"],"duration":74.373},"heart":{"mime":"video/mp4; codecs=\"avc1.4d4028, mp4a.40.2\"","chunks":["media/heart/init.mp4","media/heart/part-001.m4s","media/heart/part-002.m4s","media/heart/part-003.m4s","media/heart/part-004.m4s","media/heart/part-005.m4s","media/heart/part-006.m4s","media/heart/part-007.m4s","media/heart/part-008.m4s","media/heart/part-009.m4s","media/heart/part-010.m4s","media/heart/part-011.m4s","media/heart/part-012.m4s","media/heart/part-013.m4s","media/heart/part-014.m4s","media/heart/part-015.m4s","media/heart/part-016.m4s"],"duration":39.985},"joint":{"mime":"video/mp4; codecs=\"avc1.4d4028, mp4a.40.2\"","chunks":["media/joint/init.mp4","media/joint/part-001.m4s","media/joint/part-002.m4s","media/joint/part-003.m4s","media/joint/part-004.m4s","media/joint/part-005.m4s","media/joint/part-006.m4s","media/joint/part-007.m4s","media/joint/part-008.m4s","media/joint/part-009.m4s","media/joint/part-010.m4s","media/joint/part-011.m4s","media/joint/part-012.m4s","media/joint/part-013.m4s","media/joint/part-014.m4s","media/joint/part-015.m4s","media/joint/part-016.m4s","media/joint/part-017.m4s","media/joint/part-018.m4s","media/joint/part-019.m4s","media/joint/part-020.m4s","media/joint/part-021.m4s","media/joint/part-022.m4s","media/joint/part-023.m4s","media/joint/part-024.m4s","media/joint/part-025.m4s","media/joint/part-026.m4s","media/joint/part-027.m4s","media/joint/part-028.m4s","media/joint/part-029.m4s","media/joint/part-030.m4s","media/joint/part-031.m4s"],"duration":76.649}};
 const data=[
- {id:"head",zh:"头痛",x:1-463/1097,y:190/1434},
- {id:"ear",zh:"耳朵痛",x:1-406/1097,y:235/1434},
- {id:"heart",zh:"心痛",x:1-457/1097,y:765/1434},
- {id:"joint",zh:"关节痛",x:1-892/1097,y:1037/1434}
+ {id:"head",zh:"头痛",x:602/1060,y:198/1484},
+ {id:"ear",zh:"耳朵痛",x:662/1060,y:260/1484},
+ {id:"heart",zh:"心痛",x:499/1060,y:881/1484},
+ {id:"joint",zh:"关节痛",x:168/1060,y:1072/1484}
 ];
 const $=id=>document.getElementById(id),home=$("home"),experience=$("experience"),frame=$("bodyFrame"),film=$("film"),lines=$("lines"),hotspots=$("hotspots"),exit=$("exit"),ending=$("ending"),connectors=$("connectors");
 const progressKey="pain-threshold-exhibit-v3";
