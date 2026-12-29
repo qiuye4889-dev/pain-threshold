@@ -285,27 +285,27 @@ function enter(item){
  if(location.protocol==="file:"){lastChunk=true;film.src="../media/"+item.id+".mp4";playNow(token)}
  else{loadRemote(item.id,token,controller.signal).catch(err=>{if(still(token)&&err.name!=="AbortError"){$("loading").hidden=true;$("error").hidden=false;console.error(err)}})}
 }
-function leave(completed=false){
+function leave(){
  if(!active)return;const id=active;++generation;active=null;if(controller){controller.abort();controller=null}
  film.pause();film.removeAttribute("src");film.load();if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null}
- if(completed===true)visited.add(id);clearTimeout(endWatch);endWatch=0;lastChunk=false;
+ visited.add(id);clearTimeout(endWatch);endWatch=0;lastChunk=false;
  experience.hidden=true;home.hidden=false;$("loading").hidden=true;$("startAgain").hidden=true;$("error").hidden=true;
- showResults();window.scrollTo(0,0);if(!completed&&!visited.has(id)){$("hint").lastChild.textContent="完整观看影像后，图文会自动浮现";setTimeout(()=>{$("hint").lastChild.textContent="戴上耳机，触碰身体的信号"},4200)}
+ showResults();window.scrollTo(0,0);
 }
 film.addEventListener("playing",()=>{if(active){$("loading").hidden=true;$("startAgain").hidden=true;$("error").hidden=true}});
 function atEnd(){if(!active||!lastChunk||!film.duration||film.seeking)return false;const expected=manifest[active].duration;const duration=Number.isFinite(film.duration)?Math.min(film.duration,expected):expected;return film.currentTime>=duration-.38}
-function checkEnd(){if(!atEnd())return;clearTimeout(endWatch);const token=generation;endWatch=setTimeout(()=>{if(still(token)&&atEnd())leave(true)},800)}
+function checkEnd(){if(!atEnd())return;clearTimeout(endWatch);const token=generation;endWatch=setTimeout(()=>{if(still(token)&&atEnd())leave()},800)}
 film.addEventListener("timeupdate",checkEnd);
 film.addEventListener("pause",checkEnd);
 film.addEventListener("waiting",checkEnd);
 film.addEventListener("stalled",checkEnd);
-film.addEventListener("ended",()=>leave(true));
+film.addEventListener("ended",()=>leave());
 film.addEventListener("error",()=>{if(active){$("loading").hidden=true;$("startAgain").hidden=true;$("error").hidden=false}});
-exit.addEventListener("click",()=>leave(atEnd()));
+exit.addEventListener("click",()=>leave());
 $("startAgain").addEventListener("click",()=>{if(active){$("startAgain").hidden=true;playNow(generation)}});
 $("complete").addEventListener("click",showEnding);$("reset").addEventListener("click",reset);$("homeReset").addEventListener("click",reset);
-document.addEventListener("fullscreenchange",()=>{const full=!!document.fullscreenElement;if(wasFull&&!full&&active)leave(atEnd());wasFull=full;queueLayout()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active){e.preventDefault();leave(atEnd())}else if(!active&&ending.hidden&&/^[1-4]$/.test(e.key)){e.preventDefault();enter(data[Number(e.key)-1])}});
+document.addEventListener("fullscreenchange",()=>{const full=!!document.fullscreenElement;if(wasFull&&!full&&active)leave();wasFull=full;queueLayout()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&active){e.preventDefault();leave()}else if(!active&&ending.hidden&&/^[1-4]$/.test(e.key)){e.preventDefault();enter(data[Number(e.key)-1])}});
 window.addEventListener("resize",queueLayout);$("bodyImage").addEventListener("load",queueLayout);if(document.fonts)document.fonts.ready.then(queueLayout);showResults();
 })();
 </script>
